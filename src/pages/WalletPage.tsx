@@ -791,6 +791,7 @@ export default function WalletPage({ embedded = false }: WalletPageProps) {
             onExpire={() => setFlippedVoucherId(null)}
             balanceOverride={isUsedGift ? 0 : isPaidMenora ? MENORA_REMAINING : undefined}
             onInfo={cardId === `voucher:${MENORA_VOUCHER_ID}` ? () => setShowNexusIntro(true) : undefined}
+            showBrands={isCenter && !cardDragging && !isUsedGift}
           />
           {isUsedGift && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

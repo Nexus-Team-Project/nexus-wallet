@@ -3,6 +3,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { formatCurrency } from '../../utils/formatCurrency';
 import { PAY_SESSION_SECONDS } from '../../hooks/usePaySession';
 import PayCodesPanel from './PayCodesPanel';
+import VoucherBrandCircles from './VoucherBrandCircles';
 import type { UserVoucher } from '../../types/voucher.types';
 
 interface VoucherCardProps {
@@ -15,6 +16,8 @@ interface VoucherCardProps {
   balanceOverride?: number;
   /** Overrides the back-side "?" help button (e.g. open a balance intro). */
   onInfo?: () => void;
+  /** Show the "where this voucher works" circles (centre card, settled). */
+  showBrands?: boolean;
 }
 
 /** Perceived-luminance check so we pick readable ink on the brand colour. */
@@ -44,7 +47,7 @@ export function voucherStacks(id: string): boolean {
  * the SAME structure as the balance pay side (shared PayCodesPanel + 30s
  * session ring) wired to this voucher's code + QR.
  */
-export default function VoucherCard({ userVoucher, flipped, onExpire, balanceOverride, onInfo }: VoucherCardProps) {
+export default function VoucherCard({ userVoucher, flipped, onExpire, balanceOverride, onInfo, showBrands = false }: VoucherCardProps) {
   const { t, language } = useLanguage();
   const locale = language === 'he' ? 'he-IL' : 'en-IL';
   const { voucher, redemptionCode, qrCode } = userVoucher;
@@ -87,6 +90,10 @@ export default function VoucherCard({ userVoucher, flipped, onExpire, balanceOve
       <div className={`flip-inner ${flipped ? 'is-flipped' : ''}`}>
         {/* FRONT — brand card + balance + Nexus mark (floats centred) */}
         <div className="flip-face w-full flex items-center justify-center" style={{ minHeight: 264 }}>
+          {/* Unclipped wrapper so the brand circles can hang off the card's
+              bottom edge (the card itself clips its artwork). */}
+          <div className="relative w-full">
+          <VoucherBrandCircles userVoucher={userVoucher} visible={showBrands && !flipped} />
           <div
             className="relative w-full rounded-xl shadow-xl overflow-hidden p-5"
             style={{ aspectRatio: '1.586 / 1', backgroundColor: bg }}
@@ -152,16 +159,6 @@ export default function VoucherCard({ userVoucher, flipped, onExpire, balanceOve
               </div>
             )}
 
-            {/* Discount pill — bottom-left (brand cards only) */}
-            {!imageCard && voucher.discountPercent ? (
-              <span
-                className="absolute bottom-4 left-4 text-[11px] font-bold px-2 py-0.5 rounded-full"
-                style={{ backgroundColor: 'rgba(255,255,255,0.18)', color: ink }}
-              >
-                {`-${voucher.discountPercent}%`}
-              </span>
-            ) : null}
-
             {/* Stacking fact — translucent pill, top-right (brand cards only). */}
             {!imageCard && (
               <span
@@ -196,6 +193,7 @@ export default function VoucherCard({ userVoucher, flipped, onExpire, balanceOve
                   )}
               </span>
             </div>
+          </div>
           </div>
         </div>
 
