@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { usePaymentMethods } from '../hooks/usePaymentMethods';
 import PaymentBrandMark from '../components/wallet/PaymentBrandMark';
 import TransactionSuccessShell from '../components/ui/TransactionSuccessShell';
+import type { TransferFlowState } from '../types/transfer.types';
 
 export default function AddMoneyLoadingPage() {
   const { lang = 'he' } = useParams();
@@ -12,7 +13,9 @@ export default function AddMoneyLoadingPage() {
   const { language } = useLanguage();
   const isHe = language === 'he';
 
-  const state = location.state as { amount?: number; sourceId?: string } | null;
+  const state = location.state as TransferFlowState | null;
+  const recipient = state?.recipient;
+  const reason = state?.reason;
   const amount = state?.amount ?? 150;
   const sourceId = state?.sourceId;
 
@@ -36,7 +39,9 @@ export default function AddMoneyLoadingPage() {
       {/* Header */}
       <div className="px-5 pt-5 pb-4 text-center">
         <p className="text-sm text-text-secondary font-medium">
-          {isHe ? 'הכסף הגיע לארנק' : 'Money added to wallet'}
+          {recipient
+            ? isHe ? `הועבר ל${recipient.name}` : `Sent to ${recipient.name}`
+            : isHe ? 'ההעברה בוצעה' : 'Transfer sent'}
         </p>
         <p className="text-[44px] font-bold text-text-primary leading-tight mt-1" dir="ltr">
           ₪{amount}
@@ -52,6 +57,7 @@ export default function AddMoneyLoadingPage() {
       <div className="px-5 py-4 space-y-3" dir={isHe ? 'rtl' : 'ltr'}>
         {[
           { label: isHe ? 'סטטוס'     : 'Status', value: isHe ? 'הושלם' : 'Completed', green: true },
+          ...(reason ? [{ label: isHe ? 'סיבה' : 'Reason', value: reason, green: false }] : []),
           { label: isHe ? 'תאריך'      : 'Date',   value: dateStr,                      green: false },
           { label: isHe ? 'שעה'        : 'Time',   value: timeStr,                      green: false },
           { label: isHe ? 'מספר אישור' : 'Ref',    value: confirmId.current,            green: false },

@@ -55,8 +55,10 @@ const OrdersPage         = lazy(() => import('../pages/OrdersPage'));
 const OrderTrackingPage  = lazy(() => import('../pages/OrderTrackingPage'));
 const OrderTrackingLivePage = lazy(() => import('../pages/OrderTrackingLivePage'));
 
-// Wallet add-money flow
-const AddMoneyPage       = lazy(() => import('../pages/AddMoneyPage'));
+// Wallet transfer flow (was add-money): to whom → from where → how much → reason
+const TransferRecipientPage = lazy(() => import('../pages/TransferRecipientPage'));
+const TransferReasonPage = lazy(() => import('../pages/TransferReasonPage'));
+const AddMoneyPage      = lazy(() => import('../pages/AddMoneyPage'));
 const AddMoneySourcePage = lazy(() => import('../pages/AddMoneySourcePage'));
 const AddMoneyLoadingPage = lazy(() => import('../pages/AddMoneyLoadingPage'));
 const AddPaymentMethodPage = lazy(() => import('../pages/AddPaymentMethodPage'));
@@ -164,8 +166,10 @@ export const router = createBrowserRouter([
           { path: 'business/:businessId/product/:productId/receipt', element: <S><ReceiptPage /></S> },
           { path: 'business/:businessId/voucher/:voucherId', element: <S><VoucherPurchasePage /></S> },
           { path: 'business/:businessId/voucher/:voucherId/gift', element: <S><GiftDetailsPage /></S> },
-          { path: 'wallet/add-money',          element: <S><AddMoneyPage /></S> },
+          { path: 'wallet/add-money',          element: <S><TransferRecipientPage /></S> },
+          { path: 'wallet/add-money/amount',   element: <S><AddMoneyPage /></S> },
           { path: 'wallet/add-money/source',   element: <S><AddMoneySourcePage /></S> },
+          { path: 'wallet/add-money/reason',   element: <S><TransferReasonPage /></S> },
           { path: 'wallet/add-money/loading',  element: <S><AddMoneyLoadingPage /></S> },
           { path: 'wallet/add-payment-method', element: <S><AddPaymentMethodPage /></S> },
           { path: 'wallet/payment-methods',    element: <S><PaymentMethodsPage /></S> },
